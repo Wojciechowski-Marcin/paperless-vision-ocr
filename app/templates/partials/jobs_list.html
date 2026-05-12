@@ -1,0 +1,36 @@
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Doc ID</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Result/Error</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr class="status-{{ job.status }}">
+            <td>{{ job.id }}</td>
+            <td>{{ job.document_id }}</td>
+            <td><span class="badge">{{ job.status }}</span></td>
+            <td>{{ job.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>
+                {% if job.status == 'done' and job.result %}
+                    <strong>{{ job.result.title }}</strong>
+                {% elif job.status == 'failed' %}
+                    <span class="error">{{ job.error }}</span>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+            <td>
+                {% if job.status == 'failed' %}
+                <button hx-post="/api/jobs/{{ job.id }}/retry" hx-swap="none" class="btn-retry">Retry</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

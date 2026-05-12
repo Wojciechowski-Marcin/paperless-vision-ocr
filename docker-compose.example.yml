@@ -1,0 +1,21 @@
+services:
+  paperless-vision-ocr:
+    image: yourname/paperless-vision-ocr:latest
+    container_name: paperless-vision-ocr
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PAPERLESS_URL=http://paperless:8000
+      - PAPERLESS_TOKEN=your_token_here
+      - OLLAMA_URL=http://ollama:11434
+      - OLLAMA_MODEL=minicpm-v
+      - WORKER_CONCURRENCY=1
+    volumes:
+      - ./data:/app/data
+    networks:
+      - paperless_network
+
+networks:
+  paperless_network:
+    external: true

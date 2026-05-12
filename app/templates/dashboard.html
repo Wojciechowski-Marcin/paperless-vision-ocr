@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section id="stats">
+    <h2>Queue & History</h2>
+    <div hx-get="/partials/jobs" hx-trigger="load, every 5s" hx-swap="innerHTML">
+        <p>Loading jobs...</p>
+    </div>
+</section>
+{% endblock %}
