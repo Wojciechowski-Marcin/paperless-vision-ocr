@@ -1,6 +1,15 @@
 # Paperless Vision OCR
 
-AI-powered vision OCR and metadata classification for Paperless-ngx. This service uses Ollama with Vision-capable models (like `minicpm-v` or `llama3-vision`) to automatically classify and OCR documents via thumbnails.
+**Paperless Vision OCR** is an AI-powered vision OCR and metadata classification service designed to augment [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx). It leverages modern Vision Large Language Models (VLMs) via [Ollama](https://ollama.com/) to provide high-quality transcription and structured metadata extraction.
+
+## Motivation
+
+The built-in OCR in Paperless-ngx (Tesseract) is highly efficient for digital-first PDFs but often struggles with:
+- **Handwritten notes and forms.**
+- Low-quality scans or complex layouts.
+- Non-standard document types that require semantic understanding to classify.
+
+This project was created to solve these challenges by using Vision AI (like `minicpm-v` or `llama3-vision`) to "see" the document thumbnails, providing superior transcription for handwritten text and intelligent metadata suggestions (titles, dates, and types) based on actual document content.
 
 ## Features
 
