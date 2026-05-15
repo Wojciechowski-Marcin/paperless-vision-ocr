@@ -1,22 +1,19 @@
-# Paperless Vision OCR
+# Semantic Document Pipeline
 
-**Paperless Vision OCR** is an AI-powered vision OCR and metadata classification service designed to augment [Paperless-ngx](https://github.com/paperless-ngx/paperless-ngx). It leverages modern Vision Large Language Models (VLMs) via [Ollama](https://ollama.com/) to provide high-quality transcription and structured metadata extraction.
+**Semantic document processing and metadata extraction using Vision Language Models (VLMs) and async workers.**
 
-## Motivation
+An AI-powered document intelligence service that augments traditional OCR with semantic understanding. It leverages modern Vision Large Language Models to extract structured metadata and provide high-fidelity transcriptions of complex or handwritten documents.
 
-The built-in OCR in Paperless-ngx (Tesseract) is highly efficient for digital-first PDFs but often struggles with:
-- **Handwritten notes and forms.**
-- Low-quality scans or complex layouts.
-- Non-standard document types that require semantic understanding to classify.
+## Key Features
 
-This project was created to solve these challenges by using Vision AI (like `minicpm-v` or `llama3-vision`) to "see" the document thumbnails, providing superior transcription for handwritten text and intelligent metadata suggestions (titles, dates, and types) based on actual document content.
+- **VLM-Powered Extraction**: Uses models like `minicpm-v` or `llama3-vision` via Ollama for deep document analysis.
+- **Asynchronous Processing**: Robust worker-based architecture using FastAPI and background tasks to handle high-volume document ingestion.
+- **Structured Metadata**: Automatically identifies document types, dates, and key fields using semantic context rather than just keyword matching.
+- **HTMX Dashboard**: Real-time monitoring of the processing queue and historical jobs.
 
-## Features
+---
+*Topics: vlm, ocr, vision-ai, fastapi, document-processing*
 
-- **Asynchronous Processing**: Non-blocking queue system for document analysis.
-- **Vision-based OCR**: Uses modern VLMs to extract structured data from document images.
-- **Dashboard**: Real-time monitoring of the processing queue and history using HTMX.
-- **Easy Integration**: Simple webhook-based integration with Paperless-ngx.
 
 ## Setup
 
